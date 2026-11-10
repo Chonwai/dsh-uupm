@@ -1,0 +1,64 @@
+{
+  "name": "@chonwai/dsh-uupm",
+  "version": "1.0.3",
+  "private": true,
+  "description": "UI/UX Pro Max for DeepSeek Harness: upstream main@4f2dbb67 (2026-11-08; skill.json reports 2.15.0, newer than the released 2.15.0) skill body, data and search scripts, registered as a runtime skill by a DSH bundle. MIT, no runtime dependencies.",
+  "license": "MIT",
+  "author": "Chonwai",
+  "keywords": [
+    "ui-ux-pro-max",
+    "uupm",
+    "deepseek-harness",
+    "dsh",
+    "dsh-bundle",
+    "dsh-plugin",
+    "skills",
+    "design",
+    "ui",
+    "ux",
+    "design-system",
+    "agent-skills"
+  ],
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "bash tests/offline-check.sh",
+    "check": "node --check lib/index.js && node --check tests/host-smoke.mjs && node --check tests/registry-smoke.mjs && node --check tests/scope-smoke.mjs",
+    "smoke": "node tests/host-smoke.mjs",
+    "registry-smoke": "node tests/registry-smoke.mjs",
+    "scope-smoke": "node tests/scope-smoke.mjs"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "lib/**/*.js",
+    "skills",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh-TW.md",
+    "INSTALL.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "checksums.txt",
+    "provenance.json",
+    "tools"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.2-rc.1 <0.3.0"
+  }
+}

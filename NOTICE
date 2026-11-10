@@ -1,0 +1,77 @@
+@chonwai/dsh-uupm
+Copyright (c) 2026 Chonwai
+Licensed under the MIT License (see LICENSE).
+
+This bundle is an independent, unofficial integration of UI/UX Pro Max with
+DeepSeek Harness. The UI/UX Pro Max name and project belong to Next Level
+Builder; this package redistributes its MIT-licensed skill markup, data and
+scripts with attribution below. It is not affiliated with or endorsed by the
+UI/UX Pro Max project or by DeepSeek.
+
+Third-party attribution
+-----------------------
+
+UI/UX Pro Max
+  Upstream:  https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+  Source:    upstream `main` at commit 4f2dbb67e64969a9a30ab00742f2d55d66ddec2b
+             (short 4f2dbb67, 2026-11-08)
+  Release:   skill.json reports 2.15.0, but this tree is 80 commits after the
+             released v2.15.0 tag (a38d04c3, 2026-08-14) and 17 commits after
+             the 56ea9cf snapshot behind this machine's ~/.agents file copy.
+             It is newer than the released 2.15.0; "2.15.0" is the manifest
+             label, not a claim of tag-to-tree equality.
+  License:   MIT
+  Copyright: (c) 2024 Next Level Builder
+
+Vendored byte-identical (sha256 pinned in checksums.txt):
+  skills/ui-ux-pro-max/data/**        (17 catalog files + 22 stack CSVs)
+  skills/ui-ux-pro-max/scripts/**     (core.py, search.py, design_system.py,
+                                       reasoning_contract.py, validate_data.py),
+                                       excluding __pycache__/*.pyc and the
+                                       upstream scripts/tests/ directory
+
+  The upstream repo-only unittest suite (scripts/tests/**) is NOT shipped:
+  four of its modules resolve the upstream monorepo root at import time and
+  fail outside it, so it would be a known-failing directory in every install.
+  validate_data.py remains the shipped data gate.
+
+Rendered from upstream (not byte-identical to a single upstream file):
+  skills/ui-ux-pro-max/SKILL.md
+    Rendered by tools/vendor-upstream.sh from
+    cli/assets/templates/base/skill-content.md + the frontmatter/description
+    in cli/assets/templates/platforms/agent.json, using that platform's
+    sections.quickReference=false variant. The only modifications are:
+      - {{TITLE}}, {{DESCRIPTION}} and {{QUICK_REFERENCE}} resolved;
+      - the {{SCRIPT_PATH}} macro is kept verbatim (17 occurrences) and is
+        replaced at mount time by lib/index.js with the absolute path of this
+        package's skills/ui-ux-pro-max/scripts/search.py.
+    No prose was added, removed or reworded.
+
+Not bundled: the upstream CLI, sub-skills (banner-design, brand, design,
+design-system, slides, ui-styling), logo or other artwork, and the upstream
+repository-only tests. The icon.svg is original artwork for this bundle.
+
+Upstream MIT license text
+-------------------------
+
+MIT License
+
+Copyright (c) 2024 Next Level Builder
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
