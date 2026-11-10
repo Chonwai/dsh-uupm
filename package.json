@@ -33,7 +33,8 @@
     "check": "node --check lib/index.js && node --check tests/host-smoke.mjs && node --check tests/registry-smoke.mjs && node --check tests/scope-smoke.mjs",
     "smoke": "node tests/host-smoke.mjs",
     "registry-smoke": "node tests/registry-smoke.mjs",
-    "scope-smoke": "node tests/scope-smoke.mjs"
+    "scope-smoke": "node tests/scope-smoke.mjs",
+    "release:check": "bash tools/check-release.sh"
   },
   "icon": "./icon.svg",
   "files": [
