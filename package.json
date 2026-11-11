@@ -1,6 +1,6 @@
 {
   "name": "@chonwai/dsh-uupm",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "private": true,
   "description": "UI/UX Pro Max for DeepSeek Harness: upstream main@4f2dbb67 (2026-11-08; skill.json reports 2.15.0, newer than the released 2.15.0) skill body, data and search scripts, registered as a runtime skill by a DSH bundle. MIT, no runtime dependencies.",
   "license": "MIT",

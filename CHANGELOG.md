@@ -4,6 +4,36 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.5] - 2026-11-11
+
+### Fixed
+
+- **The install documentation pinned a superseded release.** `README.md` and
+  `INSTALL.md` still pointed at `#v1.0.3` — the release whose tarball predates
+  the shipped `tests/` directory and therefore cannot run
+  `tools/check-release.sh` from an extracted asset. All ten user-facing pins
+  and tarball names now name v1.0.5.
+- **The v1.0.4 `.sha256` release asset was not portable.** It recorded an
+  absolute builder path (`/tmp/dsh-uupm-1.0.4.tgz`) instead of the basename, so
+  the documented `shasum -a 256 -c dsh-uupm-1.0.4.tgz.sha256` failed with
+  "No such file or directory" on any machine that did not happen to have the
+  maintainer's build directory. The digest value was correct; only the filename
+  was wrong. A corrected basename-form sidecar has been **re-uploaded to the
+  v1.0.4 release** (`--clobber`), and v1.0.5 is generated from inside the
+  artifact directory and verified from a clean directory.
+
+### Added
+
+- `tools/check-release.sh` now guards the install pins: it scans `README.md`,
+  `README.zh-TW.md`, `INSTALL.md` and the optional `docs/DISTRIBUTION.md` /
+  `docs/RELEASE.md` for `#v<version>` pins and `dsh-uupm-<version>.tgz` names,
+  and fails when any of them names a different release. `CHANGELOG.md` is
+  historical and is deliberately not scanned. The check runs from a git
+  checkout and from an extracted tarball.
+- `INSTALL.md` section 11 documents the release-asset procedure: basename-form
+  sidecar, verify from a clean directory before upload, re-download and compare
+  after upload.
+
 ## [1.0.4] - 2026-11-11
 
 ### Fixed
