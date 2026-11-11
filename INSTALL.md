@@ -30,30 +30,30 @@ pick one and skip to §4 to verify.
 plugin`, paste
 
 ```
-https://github.com/Chonwai/dsh-uupm#v1.0.3
+https://github.com/Chonwai/dsh-uupm#v1.0.5
 ```
 
-tick the trust box, **Enable now**, restart DSH. The `#v1.0.3` fragment pins the
+tick the trust box, **Enable now**, restart DSH. The `#v1.0.5` fragment pins the
 tag; drop it only if you deliberately want whatever `main` is today.
 
 **B. Agent-driven, pinned to the tag.** Ask the agent to install the bundle from
 that same URL through `plugin_manager` (see §2 for the exact call shape). Use the
-`#v1.0.3` form here too — an unpinned `main` install is not reproducible.
+`#v1.0.5` form here too — an unpinned `main` install is not reproducible.
 
 **C. From the release tarball (offline / air-gapped).** Download both assets from
 the release page, verify, then install from the **absolute** path:
 
 ```bash
 cd ~/Downloads
-curl -LO https://github.com/Chonwai/dsh-uupm/releases/download/v1.0.3/dsh-uupm-1.0.3.tgz
-curl -LO https://github.com/Chonwai/dsh-uupm/releases/download/v1.0.3/dsh-uupm-1.0.3.tgz.sha256
+curl -LO https://github.com/Chonwai/dsh-uupm/releases/download/v1.0.5/dsh-uupm-1.0.5.tgz
+curl -LO https://github.com/Chonwai/dsh-uupm/releases/download/v1.0.5/dsh-uupm-1.0.5.tgz.sha256
 
 # verify before installing (either tool; macOS ships shasum, most Linux sha256sum)
-shasum -a 256 -c dsh-uupm-1.0.3.tgz.sha256   # or: sha256sum -c dsh-uupm-1.0.3.tgz.sha256
-# expect: dsh-uupm-1.0.3.tgz: OK
+shasum -a 256 -c dsh-uupm-1.0.5.tgz.sha256   # or: sha256sum -c dsh-uupm-1.0.5.tgz.sha256
+# expect: dsh-uupm-1.0.5.tgz: OK
 
 # install from the absolute path, not a relative one
-plugin_manager install_bundle target="$HOME/Downloads/dsh-uupm-1.0.3.tgz"
+plugin_manager install_bundle target="$HOME/Downloads/dsh-uupm-1.0.5.tgz"
 ```
 
 Then restart DSH (§0 activation rule) and verify (§4).
@@ -61,7 +61,7 @@ Then restart DSH (§0 activation rule) and verify (§4).
 > **Why absolute paths:** the profile records a `link:` dependency for local
 > directories and a resolved path for a tarball. A relative path resolves against
 > whatever directory the installer happened to run in and breaks on the next
-> boot. Always pass `$HOME/...` or `/Users/...`, never `./dsh-uupm-1.0.3.tgz`.
+> boot. Always pass `$HOME/...` or `/Users/...`, never `./dsh-uupm-1.0.5.tgz`.
 
 > **The package is `private: true` and not published to npm.** `npm i
 > @chonwai/dsh-uupm` will fail with `E404`; that is expected, not a broken

@@ -5,7 +5,7 @@
 **Quick start** (DSH Plugins page, three steps):
 
 1. **Plugins → Add plugin → Install a third-party plugin**
-2. Paste `https://github.com/Chonwai/dsh-uupm#v1.0.3`, tick the trust box, **Enable now**, restart DSH
+2. Paste `https://github.com/Chonwai/dsh-uupm#v1.0.5`, tick the trust box, **Enable now**, restart DSH
 3. Load the skill with `/ui-ux-pro-max` (it also answers to its own trigger phrases)
 
 **`@chonwai/dsh-uupm`** packages the [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
