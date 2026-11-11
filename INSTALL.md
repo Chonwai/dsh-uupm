@@ -336,3 +336,54 @@ activation state, whether DSH was restarted after the install, whether any
 file-level `ui-ux-pro-max` exists under `~/.agents/skills`, `$DSH_HOME/skills`
 or a project `.agents/skills`, relevant startup diagnostics, the output of
 `tests/offline-check.sh`, and the search command you ran.
+
+## 11. Publishing a release (maintainer)
+
+The release **assets are built by hand** from `npm pack`; no workflow creates
+them. Three rules keep the pair usable on a fresh machine.
+
+**1. The `.sha256` sidecar must carry the basename, never an absolute path.**
+Generate it *from inside the directory that holds the tarball*:
+
+```bash
+rm -rf /tmp/rel && mkdir -p /tmp/rel
+npm pack --pack-destination /tmp/rel
+cd /tmp/rel
+mv chonwai-dsh-uupm-<version>.tgz dsh-uupm-<version>.tgz
+shasum -a 256 dsh-uupm-<version>.tgz > dsh-uupm-<version>.tgz.sha256
+cat dsh-uupm-<version>.tgz.sha256
+# want: <hex>  dsh-uupm-<version>.tgz
+# NOT:  <hex>  /tmp/dsh-uupm-<version>.tgz
+```
+
+`shasum -a 256 /tmp/rel/dsh-uupm-<version>.tgz > …` records the path you typed.
+That sidecar verifies only on the machine that built it; on a clean host
+`shasum -a 256 -c` fails with "No such file or directory". This is exactly what
+regressed in v1.0.4 and was corrected in the v1.0.5 release.
+
+**2. Verify the pair from a clean directory before uploading.**
+
+```bash
+rm -rf /tmp/check && mkdir -p /tmp/check && cd /tmp/check
+cp /tmp/rel/dsh-uupm-<version>.tgz* .
+shasum -a 256 -c dsh-uupm-<version>.tgz.sha256   # expect: ...: OK
+```
+
+**3. After uploading, re-download and compare.** The uploaded bytes are what
+users get; the local build proves nothing about them.
+
+```bash
+gh release create v<version> /tmp/rel/dsh-uupm-<version>.tgz \
+  /tmp/rel/dsh-uupm-<version>.tgz.sha256 --title "v<version>" --notes-file notes.md
+
+rm -rf /tmp/verify && mkdir -p /tmp/verify && cd /tmp/verify
+gh release download v<version> --repo Chonwai/dsh-uupm
+shasum -a 256 -c dsh-uupm-<version>.tgz.sha256    # must be OK here too
+cmp /tmp/rel/dsh-uupm-<version>.tgz dsh-uupm-<version>.tgz && echo IDENTICAL
+gh api repos/Chonwai/dsh-uupm/releases/latest \
+  --jq '.assets[] | {name, digest}'                # digest must match
+```
+
+Then confirm the doc pins actually name this release — `npm run release:check`
+does that now (`tools/check-release.sh` scans README/INSTALL/zh-TW for
+`#v<version>` and `dsh-uupm-<version>.tgz`, and fails on any other version).
