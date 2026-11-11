@@ -41,6 +41,35 @@ head -1 checksums.txt | grep -qF "@chonwai/dsh-uupm ${VERSION}" ||
   fail "checksums.txt header does not name version ${VERSION}"
 ok "version ${VERSION} is consistent across package/lib/tests/checksums"
 
+# --- Install-doc pins -------------------------------------------------------
+# A user following the primary install docs must land on THIS release. Any doc
+# that pins a tag (or names a release tarball) must pin exactly $TAG; a stale
+# pin sends readers to an older artifact and is invisible to every other gate.
+# CHANGELOG is historical by design and is deliberately not scanned.
+PIN_DOCS="README.md README.zh-TW.md INSTALL.md docs/DISTRIBUTION.md docs/RELEASE.md"
+pin_problems=""
+for doc in $PIN_DOCS; do
+  [ -f "$doc" ] || continue
+  stale_tags="$(grep -oE '#v[0-9]+\.[0-9]+\.[0-9]+' "$doc" 2>/dev/null | sort -u | grep -vxF "#v${VERSION}" || true)"
+  stale_tars="$(grep -oE 'dsh-uupm-[0-9]+\.[0-9]+\.[0-9]+\.tgz' "$doc" 2>/dev/null | sort -u | grep -vxF "dsh-uupm-${VERSION}.tgz" || true)"
+  # grep exits 1 on no match; under pipefail that would abort the script.
+  pin_count="$(grep -cE '#v[0-9]+\.[0-9]+\.[0-9]+' "$doc" 2>/dev/null || true)"
+  if [ -n "$stale_tags" ]; then
+    pin_problems="${pin_problems}
+  $doc pins a stale tag: $(printf '%s ' $stale_tags)"
+  fi
+  if [ -n "$stale_tars" ]; then
+    pin_problems="${pin_problems}
+  $doc names a stale tarball: $(printf '%s ' $stale_tars)"
+  fi
+  if [ "$pin_count" -gt 0 ] && ! grep -qF "#v${VERSION}" "$doc"; then
+    pin_problems="${pin_problems}
+  $doc has tag pins but none is #v${VERSION}"
+  fi
+done
+[ -z "$pin_problems" ] || fail "install documentation does not pin ${TAG}:${pin_problems}"
+ok "install documentation pins ${TAG} consistently (no stale tag or tarball names)"
+
 if command -v shasum >/dev/null 2>&1; then
   shasum -a 256 -c checksums.txt >/dev/null 2>&1 || fail "checksums.txt does not verify (shasum -a 256 -c)"
 else
