@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4] - 2026-11-11
+
+### Fixed
+
+- The npm tarball now ships `tests/`, so `tools/check-release.sh` can run from
+  an extracted release asset (it previously failed with a missing
+  `tests/host-smoke.mjs`). The script also says so explicitly when the tests are
+  absent.
+- CI now runs the host smoke and the optional registry/scope smokes as separate,
+  accurately named steps instead of one step that only exercised the host smoke.
+- The v1.0.3 release notes' vendored-file count and CI attribution were
+  corrected (45 pins, not 47; the registry/scope smokes SKIP on CI because the
+  DSH package tree is not present).
+
 ## [1.0.3] - 2026-11-09
 
 ### Fixed

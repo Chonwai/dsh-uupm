@@ -31,8 +31,10 @@ TAG="v${VERSION}"
 
 grep -qF "export const version = '${VERSION}'" lib/index.js ||
   fail "lib/index.js does not mirror package version ${VERSION}"
+[ -f tests/host-smoke.mjs ] || fail "tests/host-smoke.mjs is not shipped in the package"
 grep -qF "assert.equal(pluginVersion, '${VERSION}')" tests/host-smoke.mjs ||
   fail "tests/host-smoke.mjs does not assert version ${VERSION}"
+[ -f tests/offline-check.sh ] || fail "tests/offline-check.sh is not shipped in the package"
 grep -qF "package version is ${VERSION}" tests/offline-check.sh ||
   fail "tests/offline-check.sh does not assert version ${VERSION}"
 head -1 checksums.txt | grep -qF "@chonwai/dsh-uupm ${VERSION}" ||

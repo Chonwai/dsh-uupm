@@ -28,8 +28,10 @@ jobs:
         run: npm test
       - name: Syntax and contract check
         run: npm run check
-      - name: Host, registry and scope smoke
-        run: npm run smoke
+      - name: Host smoke
+        run: node tests/host-smoke.mjs
+      - name: Registry and scope smoke (SKIP without the DSH asar tree)
+        run: node tests/registry-smoke.mjs && node tests/scope-smoke.mjs
       - name: Release consistency (tags only)
         if: startsWith(github.ref, 'refs/tags/v')
         run: bash tools/check-release.sh
