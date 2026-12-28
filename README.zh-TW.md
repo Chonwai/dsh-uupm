@@ -56,8 +56,8 @@ row；因此 `~/.agents/skills`、`$DSH_HOME/skills` 或專案 `.agents/skills` 
 
 ## 需求
 
-- DeepSeek Harness **0.2.2-rc.1**（`engines.dsh: ">=0.2.2-rc.1 <0.3.0"`）。
-- Node.js **>= 22**（跟 Harness 一致）。
+- DeepSeek Harness **0.4.0-rc.1**（`engines.dsh: "^0.4.0-rc.1"`）。
+- Node.js **>= 22** 為本套件需求；DSH 0.4 的 host 需要 Node `^24.22.3 || >=26.13.1`。
 - 執行 skill 的 CLI 搜尋需要 **Python 3**（`python3 --version`）。腳本只用標準庫，
   沒有第三方套件、不連網。沒有 Python 時 skill 內容仍可載入，但 `search.py`
   指令無法執行；上游內容會要求模型請你自行安裝 Python，不會自己動手。
@@ -228,7 +228,7 @@ monorepo 根目錄，裝在任何安裝目錄都會失敗；這套測試只在�
 **未驗證**（先講清楚，避免過度解讀）：
 
 - **Plugins 頁面的呈現**：本地化標題／說明與 icon 的實際畫面。
-- **非 macOS 主機**，以及 0.2.2-rc.1 以外的 DSH 版本。
+- **非 macOS 主機**，以及已宣告的 `^0.4.0-rc.1` 範圍以外的 DSH 版本。
 - **Tag 對 tree 相等性。** 拿到的 checkout 是 shallow clone、commit `4f2dbb67`，
   沒有 tag 物件；這棵樹比 `v2.15.0` tag（`a38d04c3`）晚 80 個 commit，上游
   `skill.json` 仍標示 `2.15.0`。釘的是實際 vendor 的 commit，不宣稱 tag 相等（見

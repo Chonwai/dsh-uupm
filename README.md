@@ -5,7 +5,7 @@
 **Quick start** (DSH Plugins page, three steps):
 
 1. **Plugins → Add plugin → Install a third-party plugin**
-2. Paste `https://github.com/Chonwai/dsh-uupm#v1.0.5`, tick the trust box, **Enable now**, restart DSH
+2. Paste `https://github.com/Chonwai/dsh-uupm#v1.0.6`, tick the trust box, **Enable now**, restart DSH
 3. Load the skill with `/ui-ux-pro-max` (it also answers to its own trigger phrases)
 
 **`@chonwai/dsh-uupm`** packages the [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
@@ -86,8 +86,8 @@ pinned bytes and a documented update path.
 
 ## Requirements
 
-- DeepSeek Harness **0.2.2-rc.1** (`engines.dsh: ">=0.2.2-rc.1 <0.3.0"`).
-- Node.js **>= 22** (inherited from the Harness).
+- DeepSeek Harness **0.4.0-rc.1** (`engines.dsh: "^0.4.0-rc.1"`).
+- Node.js **>= 22** for this package; DSH 0.4 hosts require Node `^24.22.3 || >=26.13.1`.
 - **Python 3** for the skill's CLI searches (`python3 --version`). The scripts
   use the standard library only — no third-party packages, no network. Without
   Python the skill body still loads, but the `search.py` commands cannot run;
@@ -287,7 +287,7 @@ still winning, so it is not evidence of activation.
   The Plugins-page flow (paste URL → trust → Enable now → restart) was **not
   re-tested end-to-end** for this release; the install that was verified is the
   profile-level dependency + bundle row described above.
-- **Non-macOS hosts** and DSH versions other than 0.2.2-rc.1.
+- **Non-macOS hosts** and DSH versions outside the declared `^0.4.0-rc.1` range.
 - **Tag-to-tree equality.** The supplied checkout is a shallow clone at
   `4f2dbb67` with no tag object; the tree is 80 commits after the `v2.15.0` tag
   (`a38d04c3`), and upstream `skill.json` still reports `2.15.0`. The pin is the
