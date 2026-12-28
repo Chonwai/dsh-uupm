@@ -1,4 +1,4 @@
-# sha256 pins for the vendored files of @chonwai/dsh-uupm 1.0.5
+# sha256 pins for the vendored files of @chonwai/dsh-uupm 1.0.6
 # Upstream: UI/UX Pro Max, MIT (https://github.com/nextlevelbuilder/ui-ux-pro-max-skill).
 # Pinned commit: provenance.json / NOTICE. Regenerate: bash tools/vendor-upstream.sh <git-ref> --repo <checkout>
 6739800172528ab2706e5fb42a104623f883d2daeec63ace4912a561635767fd  skills/ui-ux-pro-max/SKILL.md

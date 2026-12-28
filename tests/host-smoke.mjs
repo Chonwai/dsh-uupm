@@ -248,7 +248,7 @@ await check('mutation: unsubstituted body fails the contract check', () => {
 await check('module surface matches the v1 contract (no Config export)', async () => {
   const module = await import('../lib/index.js');
   assert.equal(pluginName, 'uupm');
-  assert.equal(pluginVersion, '1.0.5');
+  assert.equal(pluginVersion, '1.0.6');
   assert.equal(SKILL_NAME, 'ui-ux-pro-max');
   assert.equal(typeof apply, 'function');
   assert.equal(typeof renderSkillContent, 'function');
